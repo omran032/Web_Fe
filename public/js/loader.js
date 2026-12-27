@@ -1,20 +1,20 @@
 /**
- * الملف: loader.js
- * المسار: public/js/loader.js
- * النوع: تعديل ملف موجود
- * المهمة: تحميل أقسام الواجهة العامة (partials) ثم إطلاق حدث partials:loaded.
+- الملف: loader.js
+- المسار: public/js/loader.js
+- النوع: تعديل ملف موجود
+- المهمة: تحميل أقسام الواجهة العامة (partials) من داخل public ثم إطلاق حدث partials:loaded.
  */
 
 const PARTIALS = [
-  { id: "partial-intro", file: "./partials/intro.html" },
-  { id: "partial-header", file: "./partials/header.html" },
-  { id: "partial-hero", file: "./partials/hero.html" },
-  { id: "partial-categories", file: "./partials/categories.html" },
-  { id: "partial-works", file: "./partials/works.html" },
-  { id: "partial-about", file: "./partials/about.html" },
-  { id: "partial-contact", file: "./partials/contact.html" },
-  { id: "partial-footer", file: "./partials/footer.html" },
-  { id: "partial-modal", file: "./partials/modal.html" },
+  { id: "partial-intro", file: "./public/partials/intro.html" },
+  { id: "partial-header", file: "./public/partials/header.html" },
+  { id: "partial-hero", file: "./public/partials/hero.html" },
+  { id: "partial-categories", file: "./public/partials/categories.html" },
+  { id: "partial-works", file: "./public/partials/works.html" },
+  { id: "partial-about", file: "./public/partials/about.html" },
+  { id: "partial-contact", file: "./public/partials/contact.html" },
+  { id: "partial-footer", file: "./public/partials/footer.html" },
+  { id: "partial-modal", file: "./public/partials/modal.html" },
 ];
 
 // تحميل قسم واحد بأمان دون كسر بقية الصفحة إذا كان العنصر غير موجود
