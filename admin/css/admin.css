@@ -1,0 +1,87 @@
+/* وظيفة الملف: تنسيق لوحة الأدمن الداكنة والحقول والتبويبات والبطاقات. */
+
+.admin-body {
+  font-family: "Cairo", system-ui, sans-serif;
+  background: #09090b;
+  color: #e4e4e7;
+}
+
+.admin-card {
+  background: linear-gradient(145deg, #18181b 0%, #121214 100%);
+  border: 1px solid #27272a;
+}
+
+.admin-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  background: #09090b;
+  border: 1px solid #3f3f46;
+  color: #f4f4f5;
+  padding: 0.65rem 0.85rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.admin-input:focus {
+  border-color: #dc2626;
+}
+
+.admin-tab {
+  background: #18181b;
+  border: 1px solid #27272a;
+  color: #a1a1aa;
+}
+
+.admin-tab.is-active {
+  background: #991b1b;
+  border-color: #dc2626;
+  color: #ffffff;
+}
+
+/* تعريف زاوية الدوران لتحريك الخط الذهبي حول الحافة */
+@property --gold-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes gold-border-travel {
+  to {
+    --gold-angle: 360deg;
+  }
+}
+
+.brushed-card,
+[data-work-id],
+.admin-card {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 10px 28px -6px rgba(255, 255, 255, 0.14);
+}
+
+/* طبقة الخط الذهبي المتحرك على حافة الإطار فقط */
+.brushed-card::after,
+[data-work-id]::after,
+.admin-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 2px; /* سماكة الخط الذهبي */
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--gold-angle),
+    transparent 0deg,
+    transparent 338deg,
+    rgba(212, 175, 55, 0.35) 346deg,
+    #f5d76e 354deg,
+    #d4af37 358deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: gold-border-travel 3.8s linear infinite;
+}

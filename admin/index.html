@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة الأدمن</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
+    <link rel="stylesheet" href="./css/admin.css" />
+  </head>
+  <body class="bg-zinc-950 text-zinc-100 min-h-screen">
+    <!-- شاشة تسجيل الدخول -->
+    <div
+      id="auth-screen"
+      class="min-h-screen flex items-center justify-center p-4"
+    >
+      <div
+        class="admin-card w-full max-w-md rounded-2xl p-6 space-y-5 border border-zinc-800 bg-zinc-900/70"
+      >
+        <div class="space-y-1 text-center">
+          <h1 class="text-xl font-extrabold text-zinc-100">
+            تسجيل دخول الأدمن
+          </h1>
+          <p class="text-xs text-zinc-400">
+            أدخل بيانات حساب المشرف للوصول إلى لوحة التحكم
+          </p>
+        </div>
+
+        <form id="login-form" class="space-y-4">
+          <div class="space-y-1.5">
+            <label
+              for="login-email"
+              class="block text-xs font-bold text-zinc-300"
+            >
+              البريد الإلكتروني
+            </label>
+            <input
+              id="login-email"
+              type="email"
+              required
+              autocomplete="email"
+              class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-red-500"
+            />
+          </div>
+
+          <div class="space-y-1.5">
+            <label
+              for="login-password"
+              class="block text-xs font-bold text-zinc-300"
+            >
+              كلمة المرور
+            </label>
+            <input
+              id="login-password"
+              type="password"
+              required
+              autocomplete="current-password"
+              class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-red-500"
+            />
+          </div>
+
+          <p
+            id="auth-error"
+            class="hidden rounded-xl bg-red-950/70 border border-red-800 px-3.5 py-2.5 text-xs font-bold text-red-200"
+          ></p>
+
+          <button
+            type="submit"
+            class="w-full rounded-xl bg-red-600 hover:bg-red-500 transition py-2.5 text-sm font-extrabold text-white cursor-pointer"
+          >
+            دخول
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- واجهة لوحة الأدمن -->
+    <div id="admin-shell" class="hidden min-h-screen flex flex-col">
+      <header class="border-b border-zinc-800 bg-zinc-900/60 backdrop-blur">
+        <div
+          class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-3"
+        >
+          <div class="flex items-center gap-3 flex-wrap">
+            <h1 class="text-lg font-extrabold text-zinc-100">لوحة الأدمن</h1>
+            <span
+              id="admin-email-badge"
+              class="px-3 py-1 rounded-full bg-zinc-950 border border-zinc-800 text-xs text-zinc-400"
+            ></span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <a
+              href="../public/index.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-xs font-bold text-zinc-100"
+            >
+              معاينة الموقع
+            </a>
+            <button
+              id="logout-btn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs font-bold text-zinc-200 cursor-pointer"
+            >
+              تسجيل خروج
+            </button>
+          </div>
+        </div>
+
+        <div class="max-w-6xl mx-auto px-4 pb-3">
+          <nav class="flex items-center gap-2 overflow-x-auto">
+            <button
+              type="button"
+              data-admin-tab="shop"
+              class="admin-tab is-active px-4 py-2 rounded-lg text-sm font-bold cursor-pointer whitespace-nowrap"
+            >
+              معلومات الورشة
+            </button>
+            <button
+              type="button"
+              data-admin-tab="categories"
+              class="admin-tab px-4 py-2 rounded-lg text-sm font-bold cursor-pointer whitespace-nowrap"
+            >
+              الأصناف
+            </button>
+            <button
+              type="button"
+              data-admin-tab="works"
+              class="admin-tab px-4 py-2 rounded-lg text-sm font-bold cursor-pointer whitespace-nowrap"
+            >
+              الأعمال
+            </button>
+            <button
+              type="button"
+              data-admin-tab="analytics"
+              class="admin-tab px-4 py-2 rounded-lg text-sm font-bold cursor-pointer whitespace-nowrap"
+            >
+              الزيارات
+            </button>
+          </nav>
+        </div>
+      </header>
+
+      <main class="max-w-6xl w-full mx-auto px-4 py-6 space-y-5 flex-1">
+        <div id="admin-toast" class="hidden"></div>
+
+        <!-- تبويب معلومات الورشة -->
+        <section id="tab-shop" class="admin-panel space-y-4">
+          <form
+            id="shop-form"
+            class="admin-card rounded-2xl p-5 space-y-4 border border-zinc-800 bg-zinc-900/50"
+          >
+            <h2 class="text-base font-extrabold text-zinc-100">
+              معلومات الورشة
+            </h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="space-y-1.5">
+                <label
+                  for="shop-name"
+                  class="block text-xs font-bold text-zinc-300"
+                >
+                  اسم الورشة
+                </label>
+                <input
+                  id="shop-name"
+                  type="text"
+                  required
+                  class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100"
+                />
+              </div>
+
+              <div class="space-y-1.5">
+                <label
+                  for="shop-phone"
+                  class="block text-xs font-bold text-zinc-300"
+                >
+                  رقم الهاتف العادي
+                </label>
+                <input
+                  id="shop-phone"
+                  type="tel"
+                  placeholder="مثال: 0957746807"
+                  class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100"
+                />
+              </div>
+
+              <div class="space-y-1.5">
+                <label
+                  for="shop-whatsapp"
+                  class="block text-xs font-bold text-zinc-300"
+                >
+                  رقم الواتساب
+                </label>
+                <input
+                  id="shop-whatsapp"
+                  type="tel"
+                  placeholder="مثال: 963957746807"
+                  class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label
+                  for="shop-address"
+                  class="block text-xs font-bold text-zinc-300"
+                >
+                  المكان (نص العنوان)
+                </label>
+                <input
+                  id="shop-address"
+                  type="text"
+                  placeholder="مثال: المنطقة الصناعية - الشارع الرئيسي"
+                  class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100"
+                />
+              </div>
+
+              <div class="space-y-1.5">
+                <label
+                  for="shop-hours"
+                  class="block text-xs font-bold text-zinc-300"
+                >
+                  أوقات الدوام
+                </label>
+                <input
+                  id="shop-hours"
+                  type="text"
+                  placeholder="مثال: السبت - الخميس، 8:00 ص إلى 6:00 م"
+                  class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100"
+                />
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label
+                for="shop-map-url"
+                class="block text-xs font-bold text-zinc-300"
+              >
+                رابط موقع الورشة من الخريطة (Google Maps / HTTPS)
+              </label>
+              <input
+                id="shop-map-url"
+                type="url"
+                placeholder="https://maps.google.com/?q=..."
+                class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100"
+              />
+            </div>
+
+            <div class="space-y-1.5">
+              <label
+                for="shop-about"
+                class="block text-xs font-bold text-zinc-300"
+              >
+                نبذة عن الورشة
+              </label>
+              <textarea
+                id="shop-about"
+                rows="3"
+                class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100"
+              ></textarea>
+            </div>
+            <div class="border-t border-zinc-800 pt-4 space-y-3">
+              <h3 class="text-sm font-extrabold text-zinc-200">
+                تعديل نصوص الواجهة الرئيسية (الهيدر) — كل فقرة لحالها
+              </h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                  <label
+                    for="header-subtitle"
+                    class="block text-xs font-bold text-zinc-300"
+                  >
+                    النص الفرعي تحت اسم الورشة
+                  </label>
+                  <input
+                    id="header-subtitle"
+                    type="text"
+                    placeholder="حدادة شاملة"
+                    class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100"
+                  />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label
+                    for="hero-badge"
+                    class="block text-xs font-bold text-zinc-300"
+                  >
+                    نص الشارة فوق العنوان
+                  </label>
+                  <input
+                    id="hero-badge"
+                    type="text"
+                    placeholder="تصنيع وتفصيل جميع الأعمال المعدنية حسب الطلب"
+                    class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="space-y-1.5">
+                  <label
+                    for="hero-title-start"
+                    class="block text-xs font-bold text-zinc-300"
+                  >
+                    بداية العنوان الرئيسي
+                  </label>
+                  <input
+                    id="hero-title-start"
+                    type="text"
+                    placeholder="صناعة الحديد"
+                    class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100"
+                  />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label
+                    for="hero-title-highlight"
+                    class="block text-xs font-bold text-zinc-300"
+                  >
+                    الكلمة المميزة (الملونة)
+                  </label>
+                  <input
+                    id="hero-title-highlight"
+                    type="text"
+                    placeholder="بقوة الفولاذ"
+                    class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100"
+                  />
+                </div>
+
+                <div class="space-y-1.5">
+                  <label
+                    for="hero-title-end"
+                    class="block text-xs font-bold text-zinc-300"
+                  >
+                    تكملة العنوان الرئيسي
+                  </label>
+                  <input
+                    id="hero-title-end"
+                    type="text"
+                    placeholder="ودقة التنفيذ"
+                    class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100"
+                  />
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <label
+                  for="hero-desc"
+                  class="block text-xs font-bold text-zinc-300"
+                >
+                  الفقرة الوصفية تحت العنوان الرئيسي
+                </label>
+                <textarea
+                  id="hero-desc"
+                  rows="2"
+                  placeholder="نصمم وننفذ الأبواب الحديدية، قواعد الطاقة الشمسية..."
+                  class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100"
+                ></textarea>
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button
+                type="submit"
+                class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-sm font-extrabold text-white cursor-pointer"
+              >
+                حفظ المعلومات
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- تبويب الأصناف -->
+        <section id="tab-categories" class="admin-panel hidden space-y-4">
+          <form
+            id="category-form"
+            class="admin-card rounded-2xl p-5 border border-zinc-800 bg-zinc-900/50 flex flex-wrap items-end gap-3"
+          >
+            <input id="category-id" type="hidden" />
+
+            <div class="flex-1 min-w-[200px] space-y-1.5">
+              <label
+                for="category-name"
+                class="block text-xs font-bold text-zinc-300"
+              >
+                اسم الصنف
+              </label>
+              <input
+                id="category-name"
+                type="text"
+                required
+                class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100"
+              />
+            </div>
+
+            <div class="w-28 space-y-1.5">
+              <label
+                for="category-order"
+                class="block text-xs font-bold text-zinc-300"
+              >
+                الترتيب
+              </label>
+              <input
+                id="category-order"
+                type="number"
+                min="1"
+                value="1"
+                class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100"
+              />
+            </div>
+
+            <div class="flex gap-2">
+              <button
+                type="submit"
+                class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-sm font-extrabold text-white cursor-pointer"
+              >
+                حفظ الصنف
+              </button>
+              <button
+                id="category-cancel"
+                type="button"
+                class="hidden px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-sm font-bold text-zinc-200 cursor-pointer"
+              >
+                إلغاء
+              </button>
+            </div>
+          </form>
+
+          <div id="categories-list" class="space-y-3"></div>
+        </section>
+
+        <!-- تبويب الأعمال -->
+        <section id="tab-works" class="admin-panel hidden space-y-4">
+          <form
+            id="work-form"
+            class="admin-card rounded-2xl p-5 space-y-4 border border-zinc-800 bg-zinc-900/50"
+          >
+            <input id="work-id" type="hidden" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="space-y-1.5">
+                <label
+                  for="work-title"
+                  class="block text-xs font-bold text-zinc-300"
+                >
+                  عنوان العمل
+                </label>
+                <input
+                  id="work-title"
+                  type="text"
+                  required
+                  class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100"
+                />
+              </div>
+
+              <div class="space-y-1.5">
+                <label
+                  for="work-category"
+                  class="block text-xs font-bold text-zinc-300"
+                >
+                  الصنف
+                </label>
+                <select
+                  id="work-category"
+                  class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100"
+                ></select>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label
+                for="work-cover-file"
+                class="block text-xs font-bold text-zinc-300"
+              >
+                صورة الغلاف من المعرض
+              </label>
+              <input
+                id="work-cover-file"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100"
+              />
+              <img
+                id="work-cover-preview"
+                alt="معاينة الغلاف"
+                class="hidden h-32 w-48 object-cover rounded-xl border border-zinc-800 mt-2"
+              />
+            </div>
+
+            <div class="space-y-1.5">
+              <label
+                for="work-images-files"
+                class="block text-xs font-bold text-zinc-300"
+              >
+                صور إضافية من المعرض
+              </label>
+              <input
+                id="work-images-files"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+                class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100"
+              />
+              <div
+                id="work-images-preview"
+                class="flex flex-wrap gap-2 mt-2"
+              ></div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label
+                for="work-description"
+                class="block text-xs font-bold text-zinc-300"
+              >
+                الوصف
+              </label>
+              <textarea
+                id="work-description"
+                rows="3"
+                class="w-full rounded-xl bg-zinc-950 border border-zinc-800 px-3.5 py-2.5 text-sm text-zinc-100"
+              ></textarea>
+            </div>
+
+            <div class="flex gap-2 justify-end">
+              <button
+                id="work-cancel"
+                type="button"
+                class="hidden px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-sm font-bold text-zinc-200 cursor-pointer"
+              >
+                إلغاء
+              </button>
+              <button
+                type="submit"
+                class="px-5 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-sm font-extrabold text-white cursor-pointer"
+              >
+                حفظ العمل
+              </button>
+            </div>
+          </form>
+
+          <div
+            id="works-list"
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+          ></div>
+        </section>
+
+        <!-- تبويب الزيارات -->
+        <section id="tab-analytics" class="admin-panel hidden space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div
+              class="admin-card rounded-2xl p-4 sm:p-5 space-y-1 border border-zinc-800 bg-zinc-900/50"
+            >
+              <p class="text-xs font-bold text-zinc-400">زيارات الأسبوع</p>
+              <p
+                id="visits-week"
+                class="text-2xl sm:text-3xl font-extrabold text-zinc-100"
+              >
+                0
+              </p>
+              <span class="inline-block text-[11px] text-zinc-500">
+                آخر 7 أيام
+              </span>
+            </div>
+
+            <div
+              class="admin-card rounded-2xl p-4 sm:p-5 space-y-1 border border-zinc-800 bg-zinc-900/50"
+            >
+              <p class="text-xs font-bold text-zinc-400">زيارات الشهر</p>
+              <p
+                id="visits-month"
+                class="text-2xl sm:text-3xl font-extrabold text-zinc-100"
+              >
+                0
+              </p>
+              <span class="inline-block text-[11px] text-zinc-500">
+                الشهر الحالي
+              </span>
+            </div>
+
+            <div
+              class="admin-card rounded-2xl p-4 sm:p-5 space-y-1 border border-zinc-800 bg-zinc-900/50"
+            >
+              <p class="text-xs font-bold text-zinc-400">زيارات السنة</p>
+              <p
+                id="visits-year"
+                class="text-2xl sm:text-3xl font-extrabold text-zinc-100"
+              >
+                0
+              </p>
+              <span class="inline-block text-[11px] text-zinc-500">
+                السنة الحالية
+              </span>
+            </div>
+
+            <div
+              class="admin-card rounded-2xl p-4 sm:p-5 space-y-1 border border-zinc-800 bg-zinc-900/50"
+            >
+              <p class="text-xs font-bold text-zinc-400">الزيارات الإجمالية</p>
+              <p
+                id="visits-count"
+                class="text-2xl sm:text-3xl font-extrabold text-zinc-100"
+              >
+                0
+              </p>
+              <span class="inline-block text-[11px] text-zinc-500">
+                Firestore
+              </span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./js/admin-app.js"></script>
+  </body>
+</html>

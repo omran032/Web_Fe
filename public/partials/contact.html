@@ -1,0 +1,90 @@
+<!-- وظيفة الملف: عرض بيانات التواصل المباشر مع زر واتساب أخضر بأيقونة وخريطة الموقع من Firestore. -->
+<section
+  id="contact"
+  class="py-16 sm:py-24 bg-steel-900/40 border-t border-steel-800/70"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div
+      class="rounded-2xl bg-zinc-900/75 border border-zinc-800 p-6 sm:p-10 space-y-8"
+    >
+      <div
+        class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6"
+      >
+        <div class="space-y-3 max-w-2xl">
+          <span class="text-xs font-semibold text-forge-500">اطلب تسعيرة</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-100">
+            تواصل معنا
+          </h2>
+          <p class="text-sm text-zinc-400">
+            <strong class="text-zinc-200">العنوان:</strong>
+            <span data-store="shop-address"></span>
+          </p>
+          <p class="text-sm text-zinc-400">
+            <strong class="text-zinc-200">ساعات العمل:</strong>
+            <span data-store="shop-hours"></span>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            data-store="shop-phone"
+            href="#"
+            class="px-5 py-3 rounded-xl bg-zinc-950 border border-zinc-700 hover:border-zinc-500 text-zinc-100 font-bold text-sm transition-colors"
+          ></a>
+          <a
+            data-store="shop-whatsapp"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="whatsapp-btn px-5 py-3 rounded-xl font-bold text-sm inline-flex items-center gap-2"
+          >
+            <svg
+              class="w-4 h-4 shrink-0"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+              />
+            </svg>
+            <span>واتساب</span>
+          </a>
+          <a
+            data-store="shop-map-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden px-5 py-3 rounded-xl bg-zinc-800 border border-zinc-700 hover:border-zinc-500 text-zinc-100 font-bold text-sm transition-colors"
+          >
+            فتح في الخرائط
+          </a>
+        </div>
+      </div>
+
+      <div
+        class="rounded-xl overflow-hidden border border-zinc-800 bg-zinc-950"
+      >
+        <iframe
+          data-store="shop-map"
+          title="موقع الورشة على الخريطة"
+          class="hidden w-full h-72 sm:h-80 border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+        <div
+          data-store="shop-map-empty"
+          class="py-10 px-4 text-center text-sm text-zinc-400"
+        >
+          لم يُضف رابط الخريطة بعد — أضف
+          <code class="text-zinc-200">location.mapEmbedUrl</code> في
+          <code class="text-zinc-200">shopInfo/main</code> من لوحة الأدمن.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

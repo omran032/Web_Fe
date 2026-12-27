@@ -1,0 +1,137 @@
+<!-- وظيفة الملف: عرض تذييل الصفحة مع شعار الورشة وزر واتساب أخضر بأيقونة وروابط التواصل وحقوق التطوير. -->
+<style>
+  .developer-gold-shine {
+    display: inline-block;
+    padding-block: 3px;
+    background: linear-gradient(
+      110deg,
+      #8a6318 0%,
+      #b88625 25%,
+      #f3d27a 50%,
+      #b88625 75%,
+      #7c5812 100%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: developerGoldSweep 4.2s linear infinite;
+  }
+
+  .developer-wa-btn {
+    border: 1px solid rgba(184, 134, 37, 0.45);
+    background: linear-gradient(
+      135deg,
+      rgba(124, 88, 18, 0.28),
+      rgba(24, 24, 27, 0.9)
+    );
+    color: #e2b857;
+    box-shadow: 0 0 12px rgba(184, 134, 37, 0.14);
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .developer-wa-btn:hover {
+    transform: translateY(-1px);
+    border-color: rgba(243, 210, 122, 0.85);
+    box-shadow: 0 0 16px rgba(212, 168, 67, 0.28);
+  }
+
+  @keyframes developerGoldSweep {
+    0% {
+      background-position: 200% center;
+    }
+    100% {
+      background-position: -200% center;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .developer-gold-shine {
+      animation: none;
+      background: none;
+      color: #c59632;
+    }
+  }
+</style>
+
+<div
+  class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-5 text-sm text-zinc-400"
+>
+  <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-3">
+      <img
+        data-store="shop-logo"
+        src=""
+        alt="شعار الورشة"
+        class="h-8 w-8 rounded-lg object-contain bg-zinc-900 border border-zinc-800"
+      />
+      <span data-store="shop-name" class="font-bold text-zinc-100"
+        >ورشة أبو تمام</span
+      >
+    </div>
+
+    <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-5">
+      <a
+        data-store="shop-phone"
+        href="#"
+        class="px-4 py-2 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-100 font-semibold hover:border-zinc-600 transition-colors"
+      ></a>
+      <a
+        data-store="shop-whatsapp"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="whatsapp-btn px-4 py-2 rounded-lg font-bold inline-flex items-center gap-2"
+      >
+        <svg
+          class="w-4 h-4 shrink-0"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+          />
+        </svg>
+        <span>واتساب</span>
+      </a>
+      <span data-store="shop-address" class="text-center sm:text-right"></span>
+    </div>
+  </div>
+
+  <div
+    class="pt-3.5 pb-1 border-t border-zinc-800/70 flex items-center justify-center gap-2 text-xs leading-relaxed overflow-visible"
+  >
+    <span class="developer-gold-shine font-semibold tracking-wide">
+      بناء وتطوير Omran ALkashef
+    </span>
+    <a
+      href="https://wa.me/963940994351"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="تواصل مع Omran ALkashef عبر واتساب"
+      class="developer-wa-btn inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] leading-none font-bold shrink-0"
+    >
+      <svg
+        class="w-3 h-3 shrink-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path
+          d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"
+        />
+      </svg>
+      <span>واتساب</span>
+    </a>
+  </div>
+</div>

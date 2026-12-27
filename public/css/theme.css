@@ -1,0 +1,1085 @@
+/* وظيفة الملف: تنسيق هوية الموقع الداكنة، بناء هيدر احترافي متجاوب، منع القصّ الأفقي على الهاتف، تطوير الفوتر، وإضافة شرارات حدادة كل 4 ثوانٍ. */
+
+:root {
+  --bg-void: #09090b;
+  --bg-surface: #121316;
+  --bg-elevated: #181a1f;
+  --border-steel: #272a30;
+  --text-main: #f4f4f5;
+  --text-muted: #a1a1aa;
+  --ember-red: #991b1b;
+  --ember-bright: #dc2626;
+  --ember-gold: #f59e0b;
+  --steel-highlight: #52525b;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-void);
+  color: var(--text-main);
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Tahoma,
+    sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+
+main,
+section,
+header,
+footer {
+  max-width: 100%;
+}
+
+img,
+svg,
+iframe,
+video {
+  max-width: 100%;
+}
+
+/* تأثير شرار متقطع كل 4 ثوانٍ دون حجب التفاعل */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+  opacity: 0;
+}
+
+body::before {
+  background-image:
+    radial-gradient(
+      2px 6px at 18% 72%,
+      #fffbeb 0%,
+      #fbbf24 35%,
+      #ea580c 70%,
+      transparent 100%
+    ),
+    radial-gradient(
+      1.5px 5px at 24% 66%,
+      #fef3c7 0%,
+      #f59e0b 45%,
+      #dc2626 75%,
+      transparent 100%
+    ),
+    radial-gradient(2px 7px at 21% 78%, #fff 0%, #f97316 50%, transparent 100%),
+    radial-gradient(
+      1.5px 4px at 78% 68%,
+      #fffbeb 0%,
+      #fbbf24 40%,
+      #dc2626 75%,
+      transparent 100%
+    ),
+    radial-gradient(
+      2px 6px at 82% 74%,
+      #fef3c7 0%,
+      #ea580c 55%,
+      transparent 100%
+    );
+  animation: sparkBurstA 4s ease-out infinite;
+}
+
+body::after {
+  background-image:
+    radial-gradient(
+      1.5px 5px at 14% 75%,
+      #fffbeb 0%,
+      #f59e0b 45%,
+      transparent 100%
+    ),
+    radial-gradient(
+      2px 5px at 27% 62%,
+      #fef08a 0%,
+      #ea580c 50%,
+      transparent 100%
+    ),
+    radial-gradient(
+      1.5px 6px at 75% 76%,
+      #fff 0%,
+      #fbbf24 40%,
+      #b91c1c 80%,
+      transparent 100%
+    ),
+    radial-gradient(
+      2px 4px at 86% 64%,
+      #fef3c7 0%,
+      #f97316 50%,
+      transparent 100%
+    );
+  animation: sparkBurstB 4s ease-out 0.12s infinite;
+}
+
+@keyframes sparkBurstA {
+  0%,
+  72% {
+    opacity: 0;
+    transform: translate(0, 12px) scale(0.95);
+    filter: brightness(1);
+  }
+  75% {
+    opacity: 0.95;
+    transform: translate(-6px, -4px) scale(1.02);
+    filter: brightness(1.35);
+  }
+  82% {
+    opacity: 0.65;
+    transform: translate(-18px, -26px) scale(1.05);
+    filter: brightness(1.1);
+  }
+  90% {
+    opacity: 0;
+    transform: translate(-28px, -44px) scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes sparkBurstB {
+  0%,
+  74% {
+    opacity: 0;
+    transform: translate(0, 10px) scale(0.95);
+  }
+  77% {
+    opacity: 0.9;
+    transform: translate(8px, -8px) scale(1.04);
+  }
+  85% {
+    opacity: 0.5;
+    transform: translate(22px, -30px) scale(1.06);
+  }
+  93%,
+  100% {
+    opacity: 0;
+    transform: translate(34px, -48px) scale(0.9);
+  }
+}
+
+.container {
+  width: min(1140px, 92%);
+  margin-inline: auto;
+}
+
+/* Header احترافي ومتوازن */
+.topbar,
+#partial-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  background: rgba(9, 9, 11, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-steel);
+}
+
+.site-header-wrap,
+.topbar-inner {
+  width: min(1280px, 100%);
+  margin-inline: auto;
+  padding: 0.75rem clamp(0.85rem, 3vw, 2rem);
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-brand,
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  flex-shrink: 0;
+}
+
+.site-brand-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  object-fit: contain;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-steel);
+}
+
+.site-nav,
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.9rem;
+}
+
+.site-nav a,
+.nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.site-nav a:hover,
+.nav a:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.site-nav a.site-nav-cta {
+  background: linear-gradient(180deg, #b91c1c, var(--ember-red));
+  color: #fff;
+  border: 1px solid rgba(220, 38, 38, 0.45);
+}
+
+.site-nav a.site-nav-cta:hover {
+  background: linear-gradient(180deg, var(--ember-bright), #991b1b);
+}
+
+/* Buttons & Badges */
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: #fecaca;
+  background: rgba(153, 27, 27, 0.22);
+  border: 1px solid rgba(220, 38, 38, 0.35);
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 1.25rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: 0.2s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #b91c1c, var(--ember-red));
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(180deg, var(--ember-bright), #991b1b);
+}
+
+.btn-secondary {
+  background: var(--bg-elevated);
+  color: var(--text-main);
+  border-color: var(--border-steel);
+}
+
+.btn-secondary:hover {
+  border-color: var(--steel-highlight);
+}
+
+.btn-ghost {
+  padding: 0.45rem 0.85rem;
+  background: transparent;
+  color: var(--text-muted);
+  border-color: var(--border-steel);
+  font-size: 0.85rem;
+}
+
+.btn-ghost:hover {
+  color: #fecaca;
+  border-color: var(--ember-red);
+}
+
+/* Sections */
+.section {
+  padding: 4.5rem 0;
+}
+
+.section-alt {
+  background: var(--bg-surface);
+  border-block: 1px solid var(--border-steel);
+}
+
+.section-head {
+  margin-bottom: 2rem;
+}
+
+.section-head h2 {
+  font-size: 1.8rem;
+}
+
+.section-head p {
+  color: var(--text-muted);
+}
+
+/* Hero */
+.hero {
+  padding: 5.5rem 0 4.5rem;
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(153, 27, 27, 0.16),
+      transparent 45%
+    ),
+    linear-gradient(180deg, #111215 0%, var(--bg-void) 100%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.2;
+  margin: 1rem 0;
+}
+
+.lead {
+  color: var(--text-muted);
+  max-width: 56ch;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+
+.hero-stats {
+  display: grid;
+  gap: 1rem;
+}
+
+.stat-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-steel);
+  border-right: 3px solid var(--ember-red);
+  border-radius: 10px;
+  padding: 1.15rem 1.35rem;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 1.6rem;
+  color: #fca5a5;
+}
+
+.stat-card span {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Filters & Works */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.filter-btn {
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  border: 1px solid var(--border-steel);
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: rgba(153, 27, 27, 0.25);
+  color: #fecaca;
+  border-color: var(--ember-bright);
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.4rem;
+}
+
+.work-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-steel);
+  border-radius: 12px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.work-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ember-red);
+}
+
+.work-card h3 {
+  font-size: 1.15rem;
+  margin-top: 0.5rem;
+}
+
+.work-card p {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+/* About & Contact */
+.about-box,
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.about-list {
+  list-style: none;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.about-list li {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-steel);
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+}
+
+.info-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-steel);
+  border-radius: 12px;
+  padding: 1.4rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.modal-card {
+  position: relative;
+  z-index: 1;
+  width: min(560px, 100%);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-steel);
+  border-radius: 14px;
+  padding: 1.75rem;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border: 1px solid var(--border-steel);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.spec-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-steel);
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.spec-item span {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* Footer */
+.footer,
+#partial-footer {
+  background: linear-gradient(180deg, rgba(18, 19, 22, 0.95), #070709);
+  border-top: 1px solid var(--border-steel);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+#partial-footer > div,
+.footer-inner {
+  width: min(1280px, 100%);
+  margin-inline: auto;
+  padding: 2rem clamp(0.85rem, 3vw, 2rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+#partial-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-steel);
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 600;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+#partial-footer a:hover {
+  border-color: var(--ember-red);
+  background: rgba(153, 27, 27, 0.18);
+}
+
+/* Responsive */
+@media (max-width: 820px) {
+  .hero-grid,
+  .about-box,
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header-wrap,
+  .topbar-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    padding: 0.7rem 0.85rem;
+  }
+
+  .site-brand,
+  .brand {
+    justify-content: center;
+  }
+
+  .site-nav,
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    width: 100%;
+  }
+
+  .site-nav a,
+  .nav a {
+    text-align: center;
+    font-size: 0.84rem;
+    padding: 0.45rem 0.5rem;
+    background: rgba(24, 26, 31, 0.85);
+    border: 1px solid var(--border-steel);
+  }
+
+  .site-nav a.site-nav-cta {
+    grid-column: 1 / -1;
+  }
+
+  [data-store="categories-list"],
+  [data-store="works-list"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  #partial-footer > div,
+  .footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.9rem;
+  }
+}
+
+/* وظيفة الملف: تنسيق هوية الموقع الداكنة مع دفعة شرار قصّ حديد قوية ومنطلقة بزاوية كل 4 ثوانٍ دون إعاقة التفاعل. */
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+  opacity: 0;
+  mix-blend-mode: screen;
+  will-change: transform, opacity, filter;
+}
+
+/* ذيول الشرار الرئيسية المنطلقة بقوة من نقطة قصّ في أسفل اليمين نحو الأعلى واليسار */
+body::before {
+  background-image:
+    radial-gradient(
+      2px 26px at 88% 84%,
+      #ffffff 0%,
+      #fde047 22%,
+      #f97316 55%,
+      rgba(220, 38, 38, 0) 100%
+    ),
+    radial-gradient(
+      1.5px 34px at 85% 88%,
+      #fffbeb 0%,
+      #fbbf24 25%,
+      #ea580c 60%,
+      rgba(185, 28, 28, 0) 100%
+    ),
+    radial-gradient(
+      2.5px 20px at 91% 80%,
+      #ffffff 0%,
+      #f59e0b 35%,
+      #dc2626 70%,
+      rgba(0, 0, 0, 0) 100%
+    ),
+    radial-gradient(
+      1.5px 40px at 82% 91%,
+      #fef08a 0%,
+      #f97316 45%,
+      rgba(220, 38, 38, 0) 100%
+    ),
+    radial-gradient(
+      6px 6px at 87% 86%,
+      rgba(255, 237, 213, 0.95) 0%,
+      rgba(249, 115, 22, 0.45) 45%,
+      transparent 75%
+    );
+  animation: sparkBurstA 4s cubic-bezier(0.16, 0.88, 0.32, 1) infinite;
+}
+
+/* شرارات ثانوية متناثرة مع قوس الجاذبية لتعطي واقعية القصّ */
+body::after {
+  background-image:
+    radial-gradient(
+      1.5px 22px at 84% 82%,
+      #ffffff 0%,
+      #fde047 30%,
+      #ea580c 70%,
+      transparent 100%
+    ),
+    radial-gradient(
+      2px 16px at 90% 87%,
+      #fef3c7 0%,
+      #f59e0b 40%,
+      #b91c1c 80%,
+      transparent 100%
+    ),
+    radial-gradient(
+      1.5px 28px at 79% 85%,
+      #fffbeb 0%,
+      #fb923c 50%,
+      transparent 100%
+    ),
+    radial-gradient(3px 3px at 76% 74%, #fde047 0%, transparent 100%);
+  animation: sparkBurstB 4s cubic-bezier(0.2, 0.85, 0.35, 1) 0.06s infinite;
+}
+
+@keyframes sparkBurstA {
+  0%,
+  73% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-38deg) scale(0.7);
+    filter: brightness(1) blur(0px);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-18px, -14px) rotate(-44deg) scale(1.08);
+    filter: brightness(1.65) drop-shadow(0 0 10px rgba(251, 146, 60, 0.85));
+  }
+  80% {
+    opacity: 0.72;
+    transform: translate(-68px, -46px) rotate(-52deg) scale(1.22);
+    filter: brightness(1.25) blur(0.4px);
+  }
+  86% {
+    opacity: 0.18;
+    transform: translate(-115px, -68px) rotate(-58deg) scale(1.05);
+    filter: blur(1px);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translate(-130px, -74px) rotate(-60deg) scale(0.8);
+  }
+}
+
+@keyframes sparkBurstB {
+  0%,
+  74% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(-32deg) scale(0.75);
+  }
+  76.5% {
+    opacity: 0.92;
+    transform: translate(-26px, -22px) rotate(-48deg) scale(1.12);
+    filter: brightness(1.5);
+  }
+  83% {
+    opacity: 0.45;
+    transform: translate(-84px, -52px) rotate(-62deg) scale(1.25);
+  }
+  89%,
+  100% {
+    opacity: 0;
+    transform: translate(-125px, -62px) rotate(-68deg) scale(0.85);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* نفس شكل الشرار السابق ولكن منطلق من أطراف الشاشة كل 4 ثوانٍ */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+  opacity: 0;
+}
+
+body::before {
+  background-image:
+    radial-gradient(
+      2px 6px at 3% 84%,
+      #fffbeb 0%,
+      #fbbf24 35%,
+      #ea580c 70%,
+      transparent 100%
+    ),
+    radial-gradient(
+      1.5px 5px at 7% 79%,
+      #fef3c7 0%,
+      #f59e0b 45%,
+      #dc2626 75%,
+      transparent 100%
+    ),
+    radial-gradient(2px 7px at 5% 90%, #fff 0%, #f97316 50%, transparent 100%),
+    radial-gradient(
+      1.5px 4px at 97% 82%,
+      #fffbeb 0%,
+      #fbbf24 40%,
+      #dc2626 75%,
+      transparent 100%
+    ),
+    radial-gradient(
+      2px 6px at 94% 88%,
+      #fef3c7 0%,
+      #ea580c 55%,
+      transparent 100%
+    );
+  animation: sparkBurstA 4s ease-out infinite;
+}
+
+body::after {
+  background-image:
+    radial-gradient(
+      1.5px 5px at 2% 88%,
+      #fffbeb 0%,
+      #f59e0b 45%,
+      transparent 100%
+    ),
+    radial-gradient(
+      2px 5px at 9% 75%,
+      #fef08a 0%,
+      #ea580c 50%,
+      transparent 100%
+    ),
+    radial-gradient(
+      1.5px 6px at 96% 90%,
+      #fff 0%,
+      #fbbf24 40%,
+      #b91c1c 80%,
+      transparent 100%
+    ),
+    radial-gradient(
+      2px 4px at 98% 76%,
+      #fef3c7 0%,
+      #f97316 50%,
+      transparent 100%
+    );
+  animation: sparkBurstB 4s ease-out 0.12s infinite;
+}
+
+@keyframes sparkBurstA {
+  0%,
+  72% {
+    opacity: 0;
+    transform: translate(0, 12px) scale(0.95);
+    filter: brightness(1);
+  }
+  75% {
+    opacity: 0.95;
+    transform: translate(14px, -10px) scale(1.03);
+    filter: brightness(1.35);
+  }
+  82% {
+    opacity: 0.65;
+    transform: translate(42px, -36px) scale(1.06);
+    filter: brightness(1.1);
+  }
+  90% {
+    opacity: 0;
+    transform: translate(68px, -58px) scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes sparkBurstB {
+  0%,
+  74% {
+    opacity: 0;
+    transform: translate(0, 10px) scale(0.95);
+  }
+  77% {
+    opacity: 0.9;
+    transform: translate(-16px, -12px) scale(1.04);
+  }
+  85% {
+    opacity: 0.5;
+    transform: translate(-48px, -38px) scale(1.06);
+  }
+  93%,
+  100% {
+    opacity: 0;
+    transform: translate(-74px, -60px) scale(0.9);
+  }
+}
+
+/* أزرار واتساب باللون الأخضر مع أيقونة واضحة */
+.whatsapp-btn,
+#partial-footer a[data-store="shop-whatsapp"] {
+  background: linear-gradient(180deg, #16a34a, #15803d) !important;
+  border: 1px solid rgba(74, 222, 128, 0.45) !important;
+  color: #ffffff !important;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.whatsapp-btn:hover,
+#partial-footer a[data-store="shop-whatsapp"]:hover {
+  background: linear-gradient(180deg, #22c55e, #16a34a) !important;
+  box-shadow: 0 8px 20px -6px rgba(34, 197, 94, 0.55);
+  transform: translateY(-1px);
+}
+
+/* تثبيت الناف بار أثناء التنقل ومنع تغطية الأقسام عند القفز للروابط */
+.topbar,
+#partial-header {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  width: 100%;
+  background: rgba(9, 9, 11, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-steel);
+}
+
+main {
+  padding-top: 6.75rem;
+}
+
+section[id],
+#categories,
+#works,
+#about,
+#contact {
+  scroll-margin-top: 7.25rem;
+}
+
+@media (min-width: 1024px) {
+  main {
+    padding-top: 0rem;
+  }
+
+  section[id],
+  #categories,
+  #works,
+  #about,
+  #contact {
+    scroll-margin-top: 5.5rem;
+  }
+}
+/* فرض وضع المعرض على كامل الشاشة ومنع أي حاوية داخلية من تقليصه */
+#work-lightbox-modal.is-open,
+[data-store="work-modal"].is-open {
+  display: flex !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  background: rgba(0, 0, 0, 0.96) !important;
+  z-index: 9999 !important;
+}
+
+#work-lightbox-modal [data-store="modal-image"],
+[data-store="work-modal"] [data-store="modal-image"] {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+}
+
+/* إطار وظل أبيض ناعم لكروت الأعمال */
+.brushed-card,
+[data-work-id],
+.admin-card {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 10px 28px -6px rgba(255, 255, 255, 0.14),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+}
+
+.brushed-card:hover,
+[data-work-id]:hover,
+.admin-card:hover {
+  border-color: rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 14px 36px -4px rgba(255, 255, 255, 0.26),
+    0 0 18px rgba(255, 255, 255, 0.12);
+}
+
+/* تعريف زاوية الدوران لتحريك الخط الذهبي حول الحافة */
+@property --gold-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes gold-border-travel {
+  to {
+    --gold-angle: 360deg;
+  }
+}
+
+.brushed-card,
+[data-work-id],
+.admin-card {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 10px 28px -6px rgba(255, 255, 255, 0.14);
+}
+
+/* طبقة الخط الذهبي المتحرك على حافة الإطار فقط */
+.brushed-card::after,
+[data-work-id]::after,
+.admin-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 2px; /* سماكة الخط الذهبي */
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--gold-angle),
+    transparent 0deg,
+    transparent 338deg,
+    rgba(212, 175, 55, 0.35) 346deg,
+    #f5d76e 354deg,
+    #d4af37 358deg,
+    transparent 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: gold-border-travel 3.8s linear infinite;
+}

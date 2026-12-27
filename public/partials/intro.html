@@ -1,0 +1,22 @@
+<!-- وظيفة الملف: توفير غلاف العرض الافتتاحي (الكانفاس، الهوية، وزر التخطي) لحقنه ضمن الصفحة الرئيسية. -->
+<div id="intro-overlay" aria-hidden="true">
+  <canvas id="intro-canvas"></canvas>
+  <div
+    id="intro-brand"
+    class="pointer-events-none absolute bottom-20 left-1/2 -translate-x-1/2 text-center opacity-0 transition-opacity duration-500"
+  >
+    <p class="text-xl sm:text-2xl font-extrabold tracking-wide text-zinc-100">
+      ورشة <span class="text-forge-600">ابو تمام</span>
+    </p>
+    <p class="text-xs sm:text-sm text-zinc-500 mt-1">
+      دقة في التصنيع · خبرة بالعمل
+    </p>
+  </div>
+  <button
+    id="skip-intro-btn"
+    type="button"
+    class="absolute bottom-7 left-7 px-5 py-2 rounded-full bg-zinc-900/80 border border-zinc-700/80 text-zinc-300 text-sm hover:border-forge-600 hover:text-white hover:bg-forge-900/40 backdrop-blur-sm cursor-pointer"
+  >
+    تخطي ✕
+  </button>
+</div>

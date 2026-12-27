@@ -1,0 +1,79 @@
+<!-- وظيفة الملف: توفير عارض صور بملء الشاشة للأعمال مع أزرار تقليب وإغلاق مباشر دون خروج من التبويب. -->
+<style>
+  #work-lightbox-modal,
+  [data-store="work-modal"] {
+    display: none;
+  }
+  #work-lightbox-modal.is-open,
+  [data-store="work-modal"].is-open {
+    display: flex;
+  }
+</style>
+
+<div
+  id="work-lightbox-modal"
+  data-store="work-modal"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-label="معرض صورة العمل"
+  class="fixed inset-0 z-[9999] w-screen h-[100dvh] flex-col justify-between bg-black/95 backdrop-blur-md p-3 sm:p-6 select-none"
+>
+  <div class="flex items-center justify-between gap-3 z-20 shrink-0">
+    <button
+      type="button"
+      data-store="modal-close"
+      class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-zinc-100 hover:border-forge-600 text-sm font-bold cursor-pointer"
+    >
+      <span>←</span>
+      <span>رجوع</span>
+    </button>
+
+    <span
+      data-store="modal-counter"
+      class="hidden px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-bold text-zinc-300"
+    >
+      1 / 1
+    </span>
+  </div>
+
+  <div
+    class="relative flex-1 w-full min-h-0 flex items-center justify-center my-2"
+  >
+    <button
+      type="button"
+      data-store="modal-prev"
+      aria-label="الصورة السابقة"
+      class="hidden absolute right-1 sm:right-4 z-20 w-11 h-11 rounded-full bg-zinc-900/90 border border-zinc-700 text-white hover:border-forge-600 items-center justify-center text-2xl cursor-pointer"
+    >
+      ›
+    </button>
+
+    <img
+      data-store="modal-image"
+      src=""
+      alt=""
+      class="w-full h-full object-contain select-none"
+    />
+
+    <button
+      type="button"
+      data-store="modal-next"
+      aria-label="الصورة التالية"
+      class="hidden absolute left-1 sm:left-4 z-20 w-11 h-11 rounded-full bg-zinc-900/90 border border-zinc-700 text-white hover:border-forge-600 items-center justify-center text-2xl cursor-pointer"
+    >
+      ‹
+    </button>
+  </div>
+
+  <div class="text-center max-w-3xl mx-auto z-20 shrink-0 space-y-0.5">
+    <h3
+      data-store="modal-title"
+      class="text-base sm:text-xl font-extrabold text-zinc-100"
+    ></h3>
+    <p
+      data-store="modal-desc"
+      class="text-xs sm:text-sm text-zinc-400 line-clamp-2"
+    ></p>
+  </div>
+</div>
